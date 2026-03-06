@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP Emigration Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background Elements for Premium Astro-Glass look -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <!-- Main Glass Panel -->
+        <main class="glass-panel">
+            <header class="header">
+                <h1>UP Emigration Predictor</h1>
+                <p>AI-Powered Demographic Forecasting</p>
+            </header>
+
+            <div class="content">
+                <!-- Inputs Section -->
+                <section class="controls glass-card">
+                    <h2>Prediction Factors</h2>
+                    <form id="prediction-form">
+
+                        <div class="input-group">
+                            <label for="migration-trend">Historical Migration Trend (Y-o-Y %)</label>
+                            <input type="range" id="migration-trend" name="migration-trend" min="-10" max="25"
+                                value="5">
+                            <span class="value-display" id="migration-val">+5%</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gdp-area">Local GDP Context</label>
+                            <select id="gdp-area" name="gdp-area">
+                                <option value="1.5">High Growth (NCR, Lucknow, Kanpur)</option>
+                                <option value="1.0" selected>Moderate Growth</option>
+                                <option value="0.8">Low Growth / Rural Focus</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="crs-trend">CRS Birth/Death Ratio Trend (2000-2023)</label>
+                            <div class="range-labels">
+                                <span>Declining Ratio</span>
+                                <span>Stable</span>
+                                <span>Rising Ratio</span>
+                            </div>
+                            <input type="range" id="crs-trend" name="crs-trend" min="-50" max="50" value="10">
+                            <span class="value-display" id="crs-val">Stable (+10)</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="education">Average Regional Education Level</label>
+                            <select id="education" name="education">
+                                <option value="0.7">Primary / Below Standard</option>
+                                <option value="1.0" selected>Secondary / Standard</option>
+                                <option value="1.4">Higher Education / Technical</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-btn">Compute Prediction</button>
+                    </form>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results glass-card">
+                    <div class="results-header">
+                        <h2>Forecast Result</h2>
+                        <div class="status-indicator">
+                            <span class="dot pulse"></span>
+                            <span>Model Standardized</span>
+                        </div>
+                    </div>
+
+                    <div class="prediction-display">
+                        <div class="prediction-label">Estimated Upcoming Emigrants</div>
+                        <div class="prediction-value" id="result-value">--</div>
+                        <div class="prediction-context">
+                            <span id="trend-indicator" class="trend neutral">→</span>
+                            <span id="trend-text">Awaiting calculation</span>
+                        </div>
+                    </div>
+
+                    <div class="insights">
+                        <h3>Model Insights</h3>
+                        <p id="insight-text">Adjust the parameters on the left and run the forecast to see how local
+                            GDP, CRS demographic data, and education trends interact over the long term to predict
+                            emigration outflow from UP.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
